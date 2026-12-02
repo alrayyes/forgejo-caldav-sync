@@ -5,7 +5,7 @@
   "scripts": {
     "audit": "bun audit",
     "format:check": "prettier --check \"**/*.{md,yml,yaml}\"",
-    "lint:api": "redocly lint",
+    "lint:api": "sh scripts/check-openapi-version.sh && redocly lint",
     "lint:md": "markdownlint-cli2",
     "lint:package-json": "sort-package-json --check",
     "prepare": "lefthook install"

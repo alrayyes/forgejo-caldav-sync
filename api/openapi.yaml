@@ -10,7 +10,7 @@ info:
     Everything this tool does with Forgejo issues and CalDAV VTODOs happens
     over these two endpoints plus a periodic internal reconciliation pass —
     there is no other API surface.
-  version: 0.1.0
+  version: 1.2.2
   contact:
     name: forgejo-caldav-sync
     url: https://github.com/alrayyes/forgejo-caldav-sync

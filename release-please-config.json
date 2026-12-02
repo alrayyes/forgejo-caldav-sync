@@ -4,7 +4,14 @@
   "packages": {
     ".": {
       "release-type": "go",
-      "package-name": "forgejo-caldav-sync"
+      "package-name": "forgejo-caldav-sync",
+      "extra-files": [
+        {
+          "type": "yaml",
+          "path": "api/openapi.yaml",
+          "jsonpath": "$.info.version"
+        }
+      ]
     }
   }
 }
