@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.2...v1.2.3) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** Bump go.yaml.in/yaml/v3 ([#126](https://github.com/alrayyes/forgejo-caldav-sync/issues/126)) ([a27bddf](https://github.com/alrayyes/forgejo-caldav-sync/commit/a27bddf5832e70d3edff6080b5be331629cd1dc5))
+
 ## [1.2.2](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.1...v1.2.2) (2026-11-16)
 
 
