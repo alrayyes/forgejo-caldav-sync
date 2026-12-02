@@ -67,3 +67,28 @@ updates:
       actions:
         patterns: ["*"]
         update-types: [minor, patch]
+
+  # The stub Dockerfiles that pin the images the hooks and CI run, because
+  # Dependabot reads Dockerfiles and not a script. ci: because it changes the
+  # pipeline, not what ships.
+  - package-ecosystem: docker
+    directories:
+      - /.github/golang
+      - /.github/golangci-lint
+      - /.github/hadolint
+      - /.github/shellcheck
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Amsterdam
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      hook-tools:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      hook-tools-major:
+        patterns: ["*"]
+        update-types: [major]

@@ -3,7 +3,9 @@
 ## Toolchain
 
 - Go 1.27+
-- Docker, for building the image and running the Dockerfile lint
+- Docker, for building the image and for every lint and Go hook: `scripts/hook-tool.sh`
+  runs golangci-lint, `go` and hadolint from the images `.github/golangci-lint`,
+  `.github/golang` and `.github/hadolint` pin, so no host Go toolchain is needed
 - [goreleaser](https://goreleaser.com/) 2.x, for building the binary and
   the Docker image the same way the release pipeline does
 - [Bun](https://bun.sh) 1.3.14, for the documentation tooling (Prettier,
@@ -49,10 +51,10 @@ tested without HTTP at all, against fakes implementing its two interfaces.
 ## Linting
 
 ```sh
-golangci-lint run ./...
-golangci-lint fmt ./...   # gofumpt + goimports
-go mod tidy -diff
-docker run --rm -i hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d < Dockerfile
+./scripts/hook-tool.sh golangci-lint golangci-lint run ./...
+./scripts/hook-tool.sh golangci-lint golangci-lint fmt ./...   # gofumpt + goimports
+./scripts/hook-tool.sh go go mod tidy -diff
+./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 goreleaser check
 bun run format:check      # prettier, markdown and yaml
 bun run lint:md           # markdownlint
