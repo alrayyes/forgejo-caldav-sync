@@ -3,15 +3,11 @@
 
 pre-commit:
   jobs:
-    # GOTOOLCHAIN pinned: golangci-lint's own bundled type-checker panics
-    # ("file requires newer Go version") when the ambient `go` on PATH is
-    # newer than the one it was built against — this repo's `go 1.27.2`
-    # sidesteps that regardless of what's installed system-wide.
+    # Every Go tool runs from the image .github/<tool>/Dockerfile pins, so the
+    # linter's bundled Go and the module's can't drift apart on a host.
     - name: golangci-lint fmt
       glob: "*.go"
-      env:
-        GOTOOLCHAIN: go1.27.2
-      run: golangci-lint fmt {staged_files}
+      run: ./scripts/hook-tool.sh golangci-lint golangci-lint fmt {staged_files}
       stage_fixed: true
 
     # A built-in `go` subcommand, not a third-party tool: gofmt/gofumpt never
@@ -19,7 +15,7 @@ pre-commit:
     # formatting-only hook shouldn't be doing.
     - name: go.mod
       glob: "go.mod"
-      run: go mod edit -fmt go.mod
+      run: ./scripts/hook-tool.sh go go mod edit -fmt go.mod
       stage_fixed: true
 
     - name: prettier
@@ -49,20 +45,21 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
+
     - name: test
-      run: go test -race ./...
+      run: ./scripts/hook-tool.sh go go test -race ./...
 
     - name: golangci-lint run
-      env:
-        GOTOOLCHAIN: go1.27.2
-      run: golangci-lint run ./...
+      run: ./scripts/hook-tool.sh golangci-lint golangci-lint run ./...
 
     - name: hadolint
       glob: "Dockerfile"
-      run: docker run --rm -i hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d < Dockerfile
+      run: ./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 
     - name: go.mod
-      run: go mod edit -fmt go.mod && git diff --exit-code go.mod
+      run: ./scripts/hook-tool.sh go go mod edit -fmt go.mod && git diff --exit-code go.mod
 
     # Broader than the fmt+diff check above: catches a stale require, a
     # non-canonical version string, or a go.sum entry for a module nothing
@@ -70,7 +67,7 @@ pre-push:
     # their own. `-diff` (Go 1.23+) prints and exits non-zero without
     # touching the file.
     - name: go mod tidy
-      run: go mod tidy -diff
+      run: ./scripts/hook-tool.sh go go mod tidy -diff
 
     - name: prettier
       run: bun run format:check
