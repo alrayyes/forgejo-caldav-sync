@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.3...v1.2.4) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci:** name the Pages artifact per attempt so a re-run can deploy ([#135](https://github.com/alrayyes/forgejo-caldav-sync/issues/135)) ([b76aeca](https://github.com/alrayyes/forgejo-caldav-sync/commit/b76aecaf3157ba92b773b985514811064b632beb))
+
 ## [1.2.3](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.2...v1.2.3) (2026-12-02)
 
 
