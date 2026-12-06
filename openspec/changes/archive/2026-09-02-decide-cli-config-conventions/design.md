@@ -59,7 +59,7 @@ multiple simultaneous config files.
 ## Risks / Trade-offs
 
 - [A config file holds secrets in plaintext, same as `.env` already
-  does] → Accepted; no worse than the status quo, and `init` writes
+does] → Accepted; no worse than the status quo, and `init` writes
   the file `0o600`.
 - [Two ways to configure the same tool is more surface to document] →
   Mitigated by keeping env vars as the primary documented path in

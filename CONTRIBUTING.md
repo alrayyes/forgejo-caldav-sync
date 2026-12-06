@@ -8,7 +8,7 @@
   `.github/golang` and `.github/hadolint` pin, so no host Go toolchain is needed
 - [goreleaser](https://goreleaser.com/) 2.x, for building the binary and
   the Docker image the same way the release pipeline does
-- [Bun](https://bun.sh) 1.3.14, for the documentation tooling (Prettier,
+- [Bun](https://bun.sh) 1.3.14, for the documentation tooling (Biome,
   markdownlint, commitlint) — nothing here is a JavaScript project
 
 ```sh
@@ -56,7 +56,7 @@ tested without HTTP at all, against fakes implementing its two interfaces.
 ./scripts/hook-tool.sh go go mod tidy -diff
 ./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 goreleaser check
-bun run format:check      # prettier, markdown and yaml
+bun run format:check      # biome, markdown and yaml
 bun run lint:md           # markdownlint
 bun run lint:api          # redocly, against api/openapi.yaml
 ```
