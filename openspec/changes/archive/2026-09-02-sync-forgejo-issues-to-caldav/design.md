@@ -47,14 +47,14 @@ separately if it becomes worth doing).
 ## Risks / Trade-offs
 
 - [A missed webhook delivery leaves an issue stale until the next
-  reconciliation tick] → Mitigated by `RECONCILE_INTERVAL` defaulting
+reconciliation tick] → Mitigated by `RECONCILE_INTERVAL` defaulting
   to 15 minutes, short enough that staleness is bounded, not by
   guaranteeing webhook delivery.
 - [Re-assignment away from an `ASSIGNEE` filter doesn't remove the
-  existing VTODO] → Accepted as a known limitation (see proposal);
+existing VTODO] → Accepted as a known limitation (see proposal);
   deleting on re-assignment is a reasonable next step, not done yet.
 - [One CalDAV collection for every synced issue across every
-  repository] → Accepted; a per-repo split would need a
+repository] → Accepted; a per-repo split would need a
   collection-naming scheme this tool doesn't have a use case for yet.
 
 ## Migration Plan

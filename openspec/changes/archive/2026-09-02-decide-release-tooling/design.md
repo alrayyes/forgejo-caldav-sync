@@ -70,7 +70,7 @@ build .`] → Accepted; it's still seconds locally (confirmed:
   ~2s for 4 cross-compiled binaries plus 2 Docker images), and it
   catches a cross-compile failure the old check never could.
 - [Two release-adjacent GitHub Actions jobs (`release-please`,
-  `goreleaser`) instead of one] → Accepted; matches the documented
+`goreleaser`) instead of one] → Accepted; matches the documented
   split exactly, and `goreleaser` is `if:`-gated on
   `release_created` so it only ever runs on an actual release, not
   every push.
