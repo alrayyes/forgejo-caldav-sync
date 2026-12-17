@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.5](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.4...v1.2.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** Bump the go-dependencies group across 1 directory with 2 updates ([#138](https://github.com/alrayyes/forgejo-caldav-sync/issues/138)) ([28a7747](https://github.com/alrayyes/forgejo-caldav-sync/commit/28a7747d6235e8f51a61bc17a554596f23dc0a17))
+
 ## [1.2.4](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.3...v1.2.4) (2026-12-06)
 
 
