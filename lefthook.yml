@@ -48,6 +48,9 @@ pre-push:
     - name: hook-tool
       run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
 
+    - name: coverage-report-test
+      run: ./scripts/test-coverage-report.sh && ./scripts/hook-tool.sh shellcheck scripts/test-coverage-report.sh
+
     - name: test
       run: ./scripts/hook-tool.sh go go test -race ./...
 
