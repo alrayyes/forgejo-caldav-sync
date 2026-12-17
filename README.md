@@ -156,7 +156,8 @@ Every push to `main` publishes its test and coverage reports:
 
 - [Index](https://apis.ryankes.eu/forgejo-caldav-sync/reports/)
 - [Test results (JUnit XML)](https://apis.ryankes.eu/forgejo-caldav-sync/reports/tests/unit.xml)
-- [Coverage (HTML)](https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/)
+- [Coverage (HTML)](https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/),
+  built by `ReportGenerator`: a summary and a sortable table
 - [Coverage (Cobertura XML)](https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/coverage.xml)
 
 ## Contributing
