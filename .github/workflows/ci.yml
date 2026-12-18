@@ -38,6 +38,7 @@ jobs:
         run: |
           mkdir -p reports/tests reports/coverage
           cp junit.xml reports/tests/unit.xml
+          python3 scripts/tests-index.py reports/tests
           cp coverage.out reports/coverage/coverage.out
           go tool gocover-cobertura < coverage.out > reports/coverage/coverage.xml
           grep -q '<coverage ' reports/coverage/coverage.xml
