@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.6](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.5...v1.2.6) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** Bump github.com/boumenot/gocover-cobertura ([#147](https://github.com/alrayyes/forgejo-caldav-sync/issues/147)) ([44157c1](https://github.com/alrayyes/forgejo-caldav-sync/commit/44157c14e323245bc369edbc27618dd6b16a4066))
+
 ## [1.2.5](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.4...v1.2.5) (2026-12-17)
 
 
