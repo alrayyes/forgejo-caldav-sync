@@ -1,7 +1,7 @@
 name: Feature request
 description: Propose a new feature
 labels:
-  - kind/feature
+  - enhancement
 body:
   - type: textarea
     id: description

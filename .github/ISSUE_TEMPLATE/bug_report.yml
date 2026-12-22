@@ -1,7 +1,7 @@
 name: Bug report
 description: Report something that isn't working
 labels:
-  - kind/bug
+  - bug
 body:
   - type: textarea
     id: description
