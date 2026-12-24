@@ -120,6 +120,12 @@ jobs:
       - run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
       - name: Check the coverage page is ReportGenerator's
         run: ./scripts/test-coverage-report.sh && ./scripts/hook-tool.sh shellcheck scripts/test-coverage-report.sh
+      # Report-only: prints functions nothing reaches that .deadcode-allow
+      # doesn't list. A finding passes, a broken run fails. Not a hook.
+      - name: deadcode (report-only)
+        run: ./scripts/hook-tool.sh go sh scripts/deadcode-report
+      - name: the dead-code report's cases
+        run: sh scripts/test-deadcode-report && ./scripts/hook-tool.sh shellcheck scripts/deadcode-report scripts/test-deadcode-report
 
   docker:
     runs-on: ubuntu-latest
