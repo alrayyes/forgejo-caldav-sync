@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.7](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.6...v1.2.7) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** build with go 1.27.5 ([#159](https://github.com/alrayyes/forgejo-caldav-sync/issues/159)) ([5451682](https://github.com/alrayyes/forgejo-caldav-sync/commit/5451682a03db8e32b6e40aa0e6e06ea5ecb9e602))
+
 ## [1.2.6](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.5...v1.2.6) (2026-12-22)
 
 
