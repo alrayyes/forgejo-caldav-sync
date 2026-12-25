@@ -160,6 +160,12 @@ Every push to `main` publishes its test and coverage reports:
   built by `ReportGenerator`: a summary and a sortable table
 - [Coverage (Cobertura XML)](https://apis.ryankes.eu/forgejo-caldav-sync/reports/coverage/coverage.xml)
 
+## Go patch releases
+
+A daily job opens a pull request when a Go patch release ships, moving
+`go.mod` and the Go image pins. A new minor is moved by hand. The job needs the
+`RELEASE_TOKEN` secret.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
