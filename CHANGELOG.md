@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.8](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.7...v1.2.8) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** keep the go bump test out of the real repo ([#162](https://github.com/alrayyes/forgejo-caldav-sync/issues/162)) ([40e7196](https://github.com/alrayyes/forgejo-caldav-sync/commit/40e719651b6360be3b2d8039bdd21c9f0c433535)), refs [#161](https://github.com/alrayyes/forgejo-caldav-sync/issues/161)
+
 ## [1.2.7](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.6...v1.2.7) (2026-12-25)
 
 
