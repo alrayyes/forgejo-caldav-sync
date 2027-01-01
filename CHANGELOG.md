@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.9](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.8...v1.2.9) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ci:** merge Dependabot pull requests with RELEASE_TOKEN ([#166](https://github.com/alrayyes/forgejo-caldav-sync/issues/166)) ([b23e4b4](https://github.com/alrayyes/forgejo-caldav-sync/commit/b23e4b4253d99365d806e54bf80b8ecdd2cd3df8))
+
 ## [1.2.8](https://github.com/alrayyes/forgejo-caldav-sync/compare/v1.2.7...v1.2.8) (2026-12-25)
 
 
